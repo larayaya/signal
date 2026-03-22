@@ -1,0 +1,65 @@
+name: SIGNAL Daily Digest
+
+on:
+  # 每天北京时间 07:00 = UTC 23:00 (前一天)
+  schedule:
+    - cron: '0 23 * * *'
+  # 允许手动触发（测试用）
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'Force regenerate even if today digest exists'
+        required: false
+        default: 'false'
+
+jobs:
+  generate-and-push:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write   # 允许 commit 回仓库
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install anthropic requests
+
+      - name: Generate digest
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          ARGS=""
+          if [ "${{ github.event.inputs.force }}" = "true" ]; then
+            ARGS="--force"
+          fi
+          python generate_digest.py $ARGS
+
+      - name: Commit digest to repo
+        run: |
+          git config --global user.name  "SIGNAL Bot"
+          git config --global user.email "signal-bot@users.noreply.github.com"
+          git add data/
+          git diff --cached --quiet || git commit -m "chore: daily digest $(date -u +'%Y-%m-%d')"
+          git push
+
+      - name: Push to WeChat MP
+        # 只有配置了公众号密钥才执行（可选步骤）
+        if: ${{ secrets.WECHAT_APP_ID != '' }}
+        env:
+          WECHAT_APP_ID:     ${{ secrets.WECHAT_APP_ID }}
+          WECHAT_APP_SECRET: ${{ secrets.WECHAT_APP_SECRET }}
+        run: python wechat_push.py
+
+      - name: Summary
+        run: |
+          echo "## ✓ SIGNAL Digest Complete" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "- Date: $(date -u +'%Y-%m-%d')" >> $GITHUB_STEP_SUMMARY
+          echo "- Digest: \`data/$(date -u +'%Y-%m-%d').json\`" >> $GITHUB_STEP_SUMMARY
+          echo "- WeChat push: ${{ secrets.WECHAT_APP_ID != '' && '✓' || 'skipped (no credentials)' }}" >> $GITHUB_STEP_SUMMARY

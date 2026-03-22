@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIGNAL — AI Builder Intelligence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:       #F7F4EE;
+  --bg-card:  #F0ECE4;
+  --bg-hover: #EBE6DC;
+  --ink:      #1A2E1C;
+  --ink-2:    #3D5240;
+  --ink-3:    #7A8C7D;
+  --sage:     #4A7A50;
+  --sage-dim: #6A9870;
+  --border:   #DDD8CE;
+  --border-2: #C8C2B6;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ── TOPBAR ─────────────────────────────── */
+.topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 48px; height: 52px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+}
+.topbar-left { display: flex; align-items: center; gap: 20px; }
+.topbar-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 19px; font-weight: 700; letter-spacing: 4px;
+  color: var(--ink);
+}
+.topbar-sep { width: 1px; height: 14px; background: var(--border-2); }
+.topbar-tag { font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 2px; color: var(--ink-3); text-transform: uppercase; }
+.topbar-right { display: flex; align-items: center; gap: 12px; }
+.live-badge { display: flex; align-items: center; gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 2px; color: var(--ink-3); text-transform: uppercase; }
+.live-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--sage); animation: blink 2.5s infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:.3} }
+.clock { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--ink-3); }
+.btn-refresh, .btn-lang {
+  padding: 5px 12px;
+  background: transparent;
+  border: 1px solid var(--border-2);
+  color: var(--ink-2);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 1px;
+  cursor: pointer; transition: all .18s;
+}
+.btn-refresh:hover, .btn-lang:hover {
+  background: var(--bg-card); border-color: var(--sage); color: var(--ink);
+}
+.btn-refresh:disabled { opacity: .3; cursor: not-allowed; }
+
+/* ── DATE TABS ────────────────────────────── */
+.date-nav {
+  display: flex; align-items: center; padding: 0 48px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg); overflow-x: auto;
+}
+.date-tab {
+  padding: 10px 16px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--ink-3); cursor: pointer;
+  border-bottom: 2px solid transparent;
+  white-space: nowrap; transition: all .15s; margin-bottom: -1px;
+}
+.date-tab:hover { color: var(--ink-2); border-bottom-color: var(--border-2); }
+.date-tab.active { color: var(--ink); border-bottom-color: var(--sage); }
+.date-tab .dot { color: var(--sage); margin-left: 4px; }
+
+/* ── PAGE LAYOUT ─────────────────────────── */
+.page { max-width: 1060px; margin: 0 auto; padding: 0 48px 80px; }
+
+/* ── HERO ─────────────────────────────────── */
+.hero {
+  padding: 52px 0 36px;
+  border-bottom: 1px solid var(--border);
+}
+.hero-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; letter-spacing: 4px; text-transform: uppercase;
+  color: var(--sage); margin-bottom: 16px;
+}
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 58px; font-weight: 700;
+  line-height: 1.06; color: var(--ink);
+  margin-bottom: 22px;
+}
+.hero-title em { font-style: italic; font-weight: 400; color: var(--sage); }
+.hero-meta {
+  display: flex; align-items: center; gap: 24px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink-3); letter-spacing: 1px;
+}
+.hero-stat strong { color: var(--ink-2); font-size: 15px; font-weight: 500; font-family: 'Inter', sans-serif; margin-right: 4px; }
+.meta-sep { width: 1px; height: 11px; background: var(--border-2); }
+
+/* ── SECTION ─────────────────────────────── */
+.section { padding: 40px 0 0; }
+.section-rule { height: 1px; background: var(--border); margin-bottom: 26px; }
+.section-header { display: flex; align-items: baseline; gap: 14px; margin-bottom: 22px; }
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 10px; font-weight: 700; letter-spacing: 4px; text-transform: uppercase;
+  color: var(--ink-2);
+}
+.section-sub { font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 1.5px; color: var(--ink-3); }
+
+/* ── KEYWORDS ─────────────────────────────── */
+.kw-row { display: flex; flex-wrap: wrap; gap: 7px; }
+.kw-tag {
+  padding: 4px 12px;
+  background: transparent; border: 1px solid var(--border-2);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--ink-2); letter-spacing: .4px;
+  transition: all .18s; cursor: default;
+  border-radius: 2px;
+}
+.kw-tag:hover { background: var(--bg-card); border-color: var(--sage); color: var(--ink); }
+
+/* ── FEATURED PODCAST ─────────────────────── */
+.pod-featured {
+  border-top: 1px solid var(--border);
+  padding: 36px 0;
+}
+.pod-featured + .pod-featured { border-top: 1px solid var(--border); }
+.pod-featured-row {
+  display: grid; grid-template-columns: 1fr auto;
+  gap: 48px; align-items: start;
+}
+.pod-featured-meta {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--sage); margin-bottom: 12px;
+}
+.pod-featured-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 25px; font-weight: 700; line-height: 1.32;
+  color: var(--ink); margin-bottom: 18px;
+}
+.pod-body {
+  font-size: 13.5px; color: var(--ink-2); line-height: 1.88;
+  margin-bottom: 16px; font-weight: 400;
+}
+.pod-quote {
+  margin: 20px 0;
+  padding: 14px 24px;
+  border-left: 2px solid var(--sage);
+  font-family: 'Playfair Display', serif;
+  font-style: italic; font-size: 15.5px;
+  color: var(--ink-2); line-height: 1.72;
+  background: var(--bg-card);
+}
+.pod-platform {
+  background: var(--bg-card); border: 1px solid var(--border);
+  padding: 12px 16px; font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px; color: var(--ink-3); margin: 14px 0;
+  line-height: 1.9; letter-spacing: .3px;
+}
+.pod-platform-label {
+  font-size: 8px; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--sage); margin-bottom: 5px;
+}
+.pod-team { font-size: 12px; color: var(--ink-3); line-height: 1.7; }
+.pod-footer { margin-top: 20px; }
+.explore-btn {
+  display: inline-block; padding: 7px 16px;
+  border: 1px solid var(--border-2); background: transparent;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 1.5px; color: var(--ink-2);
+  text-decoration: none; text-transform: uppercase;
+  transition: all .18s; cursor: pointer;
+}
+.explore-btn:hover { background: var(--bg-card); border-color: var(--sage); color: var(--ink); }
+
+/* ── BUILDER LIST ────────────────────────── */
+.builder-list { display: flex; flex-direction: column; }
+.builder-item {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 40px;
+  padding: 28px 0;
+  border-top: 1px solid var(--border);
+  transition: background .15s;
+  cursor: default;
+}
+.builder-item:last-child { border-bottom: 1px solid var(--border); }
+.builder-item:hover .builder-item-name { color: var(--sage); }
+
+.builder-item-left { display: flex; flex-direction: column; gap: 10px; }
+.builder-avatar-wrap { display: flex; align-items: center; gap: 10px; }
+.builder-avatar {
+  width: 38px; height: 38px; border-radius: 50%;
+  object-fit: cover; border: 1px solid var(--border);
+  background: var(--bg-card); flex-shrink: 0;
+}
+.builder-item-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 16px; font-weight: 700; color: var(--ink);
+  line-height: 1.2; transition: color .15s;
+}
+.builder-item-role {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; letter-spacing: 1.5px; color: var(--ink-3); text-transform: uppercase;
+  margin-top: 2px;
+}
+.builder-item-handle {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; letter-spacing: 1px; color: var(--sage-dim);
+}
+.builder-item-right { display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+.builder-item-text {
+  font-size: 13.5px; color: var(--ink-2); line-height: 1.82; font-weight: 400;
+}
+.builder-item-footer { display: flex; align-items: center; gap: 16px; }
+.item-stat { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--ink-3); }
+.item-link {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--ink-3); text-decoration: none;
+  border-bottom: 1px solid var(--border-2); padding-bottom: 1px;
+  transition: all .15s;
+}
+.item-link:hover { color: var(--ink); border-bottom-color: var(--sage); }
+
+/* ── RAW FALLBACK PODCAST ─────────────────── */
+.pod-raw { border-top: 1px solid var(--border); padding: 28px 0; }
+.pod-raw-show { font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 3px; color: var(--sage); text-transform: uppercase; margin-bottom: 8px; }
+.pod-raw-title { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; color: var(--ink); margin-bottom: 12px; line-height: 1.3; }
+.pod-raw-text { font-size: 13px; color: var(--ink-2); line-height: 1.8; margin-bottom: 16px; }
+
+/* ── RAW BUILDER FALLBACK ─────────────────── */
+.builder-item-raw {
+  display: grid; grid-template-columns: 200px 1fr; gap: 40px;
+  padding: 28px 0; border-top: 1px solid var(--border);
+}
+.builder-item-raw:last-child { border-bottom: 1px solid var(--border); }
+
+/* ── ERROR ─────────────────────────────────── */
+.error-banner {
+  background: rgba(180,60,30,.06); border: 1px solid rgba(180,60,30,.18);
+  border-left: 3px solid #B04030;
+  padding: 12px 16px; margin-bottom: 24px;
+  font-size: 12px; color: #8B3020; line-height: 1.7;
+}
+.error-banner code { background: rgba(180,60,30,.08); padding: 1px 5px; font-family: monospace; font-size: 11px; }
+
+/* ── LOADING ──────────────────────────────── */
+.loading {
+  display: flex; align-items: center; justify-content: center; height: 300px;
+  font-family: 'JetBrains Mono', monospace; font-size: 11px;
+  letter-spacing: 4px; color: var(--ink-3);
+}
+
+/* ── FOOTER ──────────────────────────────── */
+.footer {
+  border-top: 1px solid var(--border); padding: 18px 48px;
+  display: flex; align-items: center; justify-content: space-between;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; color: var(--ink-3); letter-spacing: 2px; text-transform: uppercase;
+  background: var(--bg);
+}
+
+::-webkit-scrollbar { width: 3px; height: 3px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-2); }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-left">
+    <span class="topbar-logo">SIGNAL</span>
+    <span class="topbar-sep"></span>
+    <span class="topbar-tag">AI Builder Intelligence</span>
+  </div>
+  <div class="topbar-right">
+    <div class="live-badge"><span class="live-dot" id="liveDot"></span><span id="liveLabel">LIVE</span></div>
+    <span class="clock" id="clock">--:--:--</span>
+    <button class="btn-lang" id="langBtn" onclick="toggleLang()">EN</button>
+    <button class="btn-refresh" id="refreshBtn" onclick="doRefresh()">↻ Refresh</button>
+  </div>
+</header>
+
+<nav class="date-nav" id="dateTabs"></nav>
+
+<div class="page">
+  <div id="content"><div class="loading">LOADING SIGNAL</div></div>
+</div>
+
+<footer class="footer">
+  <span>SIGNAL</span>
+  <span id="lastSync">—</span>
+</footer>
+
+<script>
+'use strict';
+
+const FEED_X   = 'https://raw.githubusercontent.com/zarazhangrui/follow-builders/main/feed-x.json';
+const FEED_POD = 'https://raw.githubusercontent.com/zarazhangrui/follow-builders/main/feed-podcasts.json';
+const KEY_PFX  = 'signal4_';
+
+/* ─── LANGUAGE ───────────────────────────── */
+let lang = localStorage.getItem('signal_lang') || 'zh';
+let lastXd, lastPd, lastKey;
+
+const T = {
+  zh: {
+    heroLabel:'Daily Intelligence · 今日',heroTitle1:'AI BUILDERS',heroTitle2:'今日热点',
+    kwTitle:'今日关键词',kwSub:'精选词汇',
+    builderTitle:'Builder 动态',builderSub:'按影响力排序',
+    podTitle:'播客精华',
+    viewLink:'查看原文 →',watchLink:'观看 / 收听 →',
+    builders:'Builders',signals:'Signals',episodes:'期播客',
+    cached:'已缓存',offline:'离线',syncLabel:'最后同步：',
+  },
+  en: {
+    heroLabel:'Daily Intelligence · Today',heroTitle1:'AI BUILDERS',heroTitle2:'TODAY',
+    kwTitle:'Keywords',kwSub:'CURATED',
+    builderTitle:'Builder Signals',builderSub:'SORTED BY IMPACT',
+    podTitle:'Podcast Digest',
+    viewLink:'View →',watchLink:'Watch / Listen →',
+    builders:'Builders',signals:'Signals',episodes:'Episodes',
+    cached:'CACHED',offline:'OFFLINE',syncLabel:'Last sync: ',
+  }
+};
+function t(k){ return T[lang][k]||T.en[k]; }
+
+function toggleLang(){
+  lang = lang==='zh'?'en':'zh';
+  localStorage.setItem('signal_lang', lang);
+  document.getElementById('langBtn').textContent = lang==='zh'?'EN':'中';
+  if(lastXd) renderPage(lastXd,lastPd,lastKey,false,null);
+}
+
+/* ─── CURATED DATA ─────────────────────── */
+const DIGEST_DATA = {
+  "2026-03-21":{
+    keywords:{
+      zh:["Agent OS","Next.js agent-native","vibe coding 后遗症","技术栈高速迭代"],
+      en:["Agent OS","Next.js agent-native","Vibe Coding Debt","Stack Velocity"]
+    },
+    podcast:[{
+      show:"Latent Space",
+      guest_zh:"David Singleton（前 Stripe CTO）",guest_en:"David Singleton (Former Stripe CTO)",
+      title_zh:"Dreamer：给所有人的 Agent OS",title_en:"Dreamer: the Agent OS for Everyone",
+      summary_zh:"AI agent 的真正瓶颈不是能力，而是信任——这是 Dreamer 的核心洞察。David Singleton 把 Dreamer 比作操作系统：Sidekick 是内核，各个 agent 是运行在不同权限环上的用户进程。这个架构不是技术洁癖，而是必须。平台三层结构：Sidekick（记忆用户偏好、管理权限）、Agent Studio（自然语言描述即可创建 agent）、Tool Gallery（第三方工具按使用量分成）。",
+      summary_en:"The real bottleneck for AI agents isn't capability — it's trust. David Singleton draws a direct parallel to operating systems: Sidekick is the kernel, agents run in separate permission rings. This architecture isn't over-engineering; it's necessary. Three-layer platform: Sidekick (memory + permissions), Agent Studio (natural language agent creation), Tool Gallery (usage-based revenue sharing).",
+      quote_zh:"你可以做出一堆独立的 vibe-coded 小应用，但它们会随意抓取你的数据、无法协同工作。必须先投资底层基础设施才能规模化。",
+      quote_en:"You could build a bunch of independent vibe-coded apps, but they'll grab your data willy-nilly and won't work together. You have to invest in the fundamental core in order to make it work well for people.",
+      platform_label_zh:"技术栈",platform_label_en:"Tech Stack",
+      platform_zh:"TypeScript · 每个 agent 独立 SQLite 数据库 · 自研版本控制（专为 agent 操控优化，非 Git）",
+      platform_en:"TypeScript · Per-agent SQLite databases · Custom version control (optimized for agent manipulation, not Git)",
+      team_zh:"17人团队，约6人核心成员打造这个 demo。用人标准只有一条：能与 coding agent 高效协作的工程师。",
+      team_en:"17-person team, ~6 core members built the demo. Hiring criterion: engineers who work effectively with coding agents.",
+      url:"https://youtube.com/watch?v=TvmxWWfiYWI"
+    }],
+    builders:[
+      {name:"Guillermo Rauch",handle:"rauchg",role_zh:"Vercel CEO",role_en:"CEO, Vercel",
+       analysis_zh:"发布 Next.js 16.2，主打\"agent-native 框架\"：内置 AGENTS.md、bundled 文档让 agent 精准掌握当前版本特性，配合新调试工具在生产环境中让 agent 发现了人类工程师都漏掉的性能优化点。前端框架正在为 AI agent 重写游戏规则。",
+       analysis_en:"Released Next.js 16.2 as an \"agent-native framework\": built-in AGENTS.md and bundled docs give agents precise knowledge of the current version. In production, agents found performance optimizations that expert human engineers had missed.",
+       url:"https://x.com/rauchg/status/2035076089861857500",likes:647},
+      {name:"Aaron Levie",handle:"levie",role_zh:"Box CEO",role_en:"CEO, Box",
+       analysis_zh:"泼冷水：AI agent 技术栈迭代速度快到残忍——\"6个月前你花了半年优化的东西，现在很可能已经过时，重写比修复更划算。\" 这是一个新陈代谢的循环：RAG pipeline 因 context window 扩大而弱化，code execution sandbox 又成了新必需品。没有高速迭代能力的团队会陷入困境。",
+       analysis_en:"Hard truth: AI agent stacks iterate so fast that what you perfected 6 months ago is probably already outdated — rebuilding beats refactoring. It's a metabolic cycle: RAG pipelines weaken as context windows expand, but code execution sandboxes become the new essential. Teams that can't move fast will struggle.",
+       url:"https://x.com/levie/status/2035171720945115469",likes:230},
+      {name:"Dan Shipper",handle:"danshipper",role_zh:"Every CEO",role_en:"CEO, Every",
+       analysis_zh:"亲历了 vibe coding 的代价：他用 AI 做的文档编辑器 Proof 两天内创建了 4000+ 文档后开始疯狂 crash，随后几天他盯着 Codex agent 调试一个\"他自己几乎看不懂的代码库\"。教训已写成文章，主题是：这对编程的未来意味着什么。",
+       analysis_en:"Lived through vibe coding's downside: his AI-built document editor Proof went viral with 4,000+ documents in two days — then started crashing. He spent the next week watching Codex agents debug a codebase he barely understood himself.",
+       url:"https://x.com/danshipper/status/2035030133413704154",likes:169},
+      {name:"Claude",handle:"claudeai",role_zh:"Anthropic",role_en:"Anthropic",
+       analysis_zh:"在 Cowork 中上线 Projects 功能：任务与上下文集中管理，文件和指令存储在本地，一键导入已有项目。这条推获得 11,000+ 点赞，是今日 AI 圈参与度最高的内容。",
+       analysis_en:"Launched Projects in Cowork: centralized task and context management, with files and instructions stored locally. One-click import of existing projects. 11,000+ likes — the highest engagement in the AI space today.",
+       url:"https://x.com/claudeai/status/2035025492617961704",likes:11322},
+      {name:"Peter Steinberger",handle:"steipete",role_zh:"OpenClaw 联合创始人",role_en:"Co-founder, OpenClaw",
+       analysis_zh:"分享了 ClawHub 的性能优化方案，824 点赞。简洁有力的工程师风格分享，下一站：插件生态建设。",
+       analysis_en:"Shared how they made ClawHub fast — 824 likes. Concise, engineer-style knowledge drop. Next milestone: building out the plugin ecosystem.",
+       url:"https://x.com/steipete/status/2035023659849720265",likes:824},
+      {name:"Cat Wu & Peter Yang",handle:"_catwu",role_zh:"Anthropic / Roblox",role_en:"Anthropic / Roblox",
+       analysis_zh:"共同总结了 AI 产品开发四原则：短周期冲刺、demo 优先于文档、每次模型升级重审 feature list、永远先做最简单的方案——\"agentic 系统里复杂度会放大每一个失败\"。",
+       analysis_en:"Jointly outlined four AI product development principles: short sprints, demo over docs, revisit features with every model upgrade, and always do the simplest thing first — \"in agentic systems, complexity amplifies every failure.\"",
+       url:"https://x.com/_catwu/status/2035104391137784111",likes:174},
+      {name:"Garry Tan",handle:"garrytan",role_zh:"YC 总裁 & CEO",role_en:"President & CEO, Y Combinator",
+       analysis_zh:"分享了一个实用技巧：用 LLM 给设计打 0-10 分，然后问\"怎么到 10 分\"，能把一个 4 分的草稿推到 10 分。简单但反直觉——大多数人不会主动问 AI 如何改进它自己的输出。",
+       analysis_en:"Practical tip: use LLMs to rate your design on a 0–10 scale, then ask \"how do we get to 10?\" It can take a mediocre 4/10 draft all the way to 10/10. Simple but counterintuitive — most people don't ask the AI to critique its own output.",
+       url:"https://x.com/garrytan/status/2035214231625474489",likes:145},
+      {name:"Amjad Masad",handle:"amasad",role_zh:"Replit CEO",role_en:"CEO, Replit",
+       analysis_zh:"回应 App Store 争议：Replit 在 App Store 上线已 4 年，核心功能从未变过（服务端编译、返回 webview），Apple 最终也承认从未违规。同时演示了通过 Granola MCP 直接在会议记录里触发 Replit 构建 MVP 的工作流。",
+       analysis_en:"Addressed App Store controversy: Replit has been on the App Store for 4 years with unchanged core functionality (server-side compilation, webview). Apple acknowledged no violation. Also demoed using Granola MCP to trigger Replit MVP builds directly from meeting notes.",
+       url:"https://x.com/amasad/status/2035091750533177648",likes:796}
+    ]
+  }
+};
+
+/* ─── RAW FALLBACK DATA ──────────────────── */
+const FX={"generatedAt":"2026-03-21T06:40:00.981Z","x":[{"name":"Claude","handle":"claudeai","tweets":[{"text":"Projects are now available in Cowork. Keep your tasks and context in one place, focused on one area of work.","url":"https://x.com/claudeai/status/2035025492617961704","likes":11322,"retweets":881,"replies":602}]},{"name":"Andrej Karpathy","handle":"karpathy","tweets":[{"text":"Thank you Sarah, my pleasure to come on the pod! Happy to do some more Q&A in the replies.","url":"https://x.com/karpathy/status/2035158351357911527","likes":2028,"retweets":164,"replies":139}]},{"name":"Peter Steinberger","handle":"steipete","tweets":[{"text":"Here's how we made ClawHub fast. Next we make ClawHub great for plugins.","url":"https://x.com/steipete/status/2035023659849720265","likes":824,"retweets":48,"replies":51}]},{"name":"Amjad Masad","handle":"amasad","tweets":[{"text":"Replit has been on the App Store for 4 years and core functionality is exactly the same. Never been in violation of any guidelines, which Apple eventually acknowledged.","url":"https://x.com/amasad/status/2035091750533177648","likes":796,"retweets":40,"replies":58}]},{"name":"Guillermo Rauch","handle":"rauchg","tweets":[{"text":"Next.js 16.2 is an agent-native framework. AGENTS.md + bundled docs make your agent an expert in the exact version of Next.js you're using.","url":"https://x.com/rauchg/status/2035076089861857500","likes":647,"retweets":37,"replies":41}]},{"name":"Aaron Levie","handle":"levie","tweets":[{"text":"It is quite ridiculous how agile you have to be with your AI agent stack right now. Whatever you spent 6 months perfecting 12 months ago is probably already out of date.","url":"https://x.com/levie/status/2035171720945115469","likes":230,"retweets":20,"replies":29}]},{"name":"Garry Tan","handle":"garrytan","tweets":[{"text":"My GStack /plan-design-review can take a 4 out of 10 mediocre design all the way up to a 10 out of 10 visual design.","url":"https://x.com/garrytan/status/2035214231625474489","likes":145,"retweets":6,"replies":23}]},{"name":"Dan Shipper","handle":"danshipper","tweets":[{"text":"Last week our vibe-coded document editor Proof went viral. 4,000+ documents created in two days—and then the app started crashing.","url":"https://x.com/danshipper/status/2035030133413704154","likes":169,"retweets":12,"replies":27}]}],"stats":{"xBuilders":16,"totalTweets":32}};
+const FP={"podcasts":[{"name":"Latent Space","title":"Dreamer: the Agent OS for Everyone — David Singleton","url":"https://youtube.com/watch?v=TvmxWWfiYWI","publishedAt":"2026-03-20T00:00:00.000Z","transcript":"David Singleton, former CTO of Stripe, introduces Dreamer — where everyone can build and use AI agents. Architecture mirrors an OS: Sidekick as kernel, agents in permission rings. Three layers: Sidekick, Agent Studio, Tool Gallery. TypeScript, per-agent SQLite, custom version control."}]};
+
+/* ─── UTILS ─────────────────────────────── */
+const esc=s=>String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+function todayKey(){return new Date().toISOString().slice(0,10);}
+function fmt(n){return n>=1000?(n/1000).toFixed(1)+'K':String(n||0);}
+function fmtLong(k){return new Date(k+'T12:00:00').toLocaleDateString('en-US',{weekday:'long',year:'numeric',month:'long',day:'numeric'});}
+function fmtShort(k){const d=new Date(k+'T12:00:00');return ['SUN','MON','TUE','WED','THU','FRI','SAT'][d.getDay()]+' '+String(d.getMonth()+1).padStart(2,'0')+'/'+String(d.getDate()).padStart(2,'0');}
+
+/* ─── STORAGE ───────────────────────────── */
+function save(k,xd,pd){localStorage.setItem(KEY_PFX+k,JSON.stringify({xd,pd,ts:Date.now()}));}
+function load(k){const r=localStorage.getItem(KEY_PFX+k);return r?JSON.parse(r):null;}
+function allDays(){const d=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith(KEY_PFX))d.push(k.slice(KEY_PFX.length));}return d.sort().reverse();}
+
+/* ─── KEYWORDS (raw fallback) ───────────── */
+const STOP=new Set('the a an and or but in on at to for of with by from is it this that was are be have has had will would could should not do did we you i they he she our your my its their just also can even than then so what how when where who which all more one new been about if up out no into use get https t co amp re ve ll s m'.split(' '));
+function extractKeywords(xd,pd){const f={};const add=t=>t.toLowerCase().replace(/[^a-z0-9\s]/g,' ').split(/\s+/).forEach(w=>{if(w.length>3&&!STOP.has(w))f[w]=(f[w]||0)+1;});xd?.x?.forEach(b=>b.tweets?.forEach(t=>add(t.text)));pd?.podcasts?.forEach(p=>add(p.title+' '+(p.transcript||'')));return Object.entries(f).sort((a,b)=>b[1]-a[1]).slice(0,14).map(([k])=>k);}
+
+/* ─── CLOCK ─────────────────────────────── */
+function tick(){const n=new Date();document.getElementById('clock').textContent=[n.getHours(),n.getMinutes(),n.getSeconds()].map(x=>String(x).padStart(2,'0')).join(':');}
+setInterval(tick,1000);tick();
+document.getElementById('langBtn').textContent=lang==='zh'?'EN':'中';
+
+/* ─── STATE ─────────────────────────────── */
+let activeDay=todayKey();
+
+/* ─── RENDER TABS ───────────────────────── */
+function renderTabs(){
+  const days=allDays();const el=document.getElementById('dateTabs');
+  if(!days.length){el.innerHTML='';return;}
+  const today=todayKey();
+  el.innerHTML=days.map(d=>`<div class="date-tab ${d===activeDay?'active':''}" onclick="switchDay('${d}')">${fmtShort(d)}${d===today?'<span class="dot">●</span>':''}</div>`).join('');
+}
+function switchDay(key){const c=load(key);if(!c)return;activeDay=key;renderTabs();renderPage(c.xd,c.pd,key,false,c.ts);}
+
+/* ─── AVATAR ────────────────────────────── */
+function av(handle){return `https://unavatar.io/x/${handle}`;}
+
+/* ─── RENDER ────────────────────────────── */
+function renderCuratedPod(pods){
+  return pods.map(p=>`
+  <div class="pod-featured">
+    <div class="pod-featured-row">
+      <div>
+        <div class="pod-featured-meta">${esc(p.show)} · ${esc(lang==='zh'?p.guest_zh:p.guest_en)}</div>
+        <div class="pod-featured-title">${esc(lang==='zh'?p.title_zh:p.title_en)}</div>
+        <div class="pod-body">${esc(lang==='zh'?p.summary_zh:p.summary_en)}</div>
+        <div class="pod-quote">${esc(lang==='zh'?p.quote_zh:p.quote_en)}</div>
+        <div class="pod-platform">
+          <div class="pod-platform-label">${esc(lang==='zh'?p.platform_label_zh:p.platform_label_en)}</div>
+          ${esc(lang==='zh'?p.platform_zh:p.platform_en)}
+        </div>
+        <div class="pod-team">${esc(lang==='zh'?p.team_zh:p.team_en)}</div>
+        <div class="pod-footer"><a class="explore-btn" href="${esc(p.url)}" target="_blank">${esc(t('watchLink'))}</a></div>
+      </div>
+    </div>
+  </div>`).join('');
+}
+
+function renderCuratedBuilders(builders){
+  return `<div class="builder-list">${builders.map((b,i)=>`
+  <div class="builder-item">
+    <div class="builder-item-left">
+      <div class="builder-avatar-wrap">
+        <img class="builder-avatar" src="${esc(av(b.handle))}" onerror="this.style.opacity='.12'" alt="${esc(b.name)}">
+        <div>
+          <div class="builder-item-name">${esc(b.name)}</div>
+          <div class="builder-item-role">${esc(lang==='zh'?b.role_zh:b.role_en)}</div>
+          <div class="builder-item-handle">@${esc(b.handle)}</div>
+        </div>
+      </div>
+    </div>
+    <div class="builder-item-right">
+      <div class="builder-item-text">${esc(lang==='zh'?b.analysis_zh:b.analysis_en)}</div>
+      <div class="builder-item-footer">
+        ${b.likes?`<span class="item-stat">♥ ${fmt(b.likes)}</span>`:''}
+        <a class="item-link" href="${esc(b.url)}" target="_blank">${esc(t('viewLink'))}</a>
+      </div>
+    </div>
+  </div>`).join('')}</div>`;
+}
+
+function renderRawBuilders(xBuilders){
+  const list=(xBuilders||[]).filter(b=>b.tweets?.some(t=>t.text&&t.text.length>20)).sort((a,b)=>Math.max(...(b.tweets||[]).map(t=>t.likes||0))-Math.max(...(a.tweets||[]).map(t=>t.likes||0)));
+  return `<div class="builder-list">${list.map(b=>{
+    const tw=(b.tweets||[]).sort((a,c)=>(c.likes||0)-(a.likes||0))[0];if(!tw)return'';
+    return`<div class="builder-item">
+      <div class="builder-item-left">
+        <div class="builder-avatar-wrap">
+          <img class="builder-avatar" src="${esc(av(b.handle))}" onerror="this.style.opacity='.12'" alt="${esc(b.name)}">
+          <div>
+            <div class="builder-item-name">${esc(b.name)}</div>
+            <div class="builder-item-handle">@${esc(b.handle)}</div>
+          </div>
+        </div>
+      </div>
+      <div class="builder-item-right">
+        <div class="builder-item-text">${esc(tw.text.replace(/https?:\/\/\S+/g,'').trim().slice(0,200))}</div>
+        <div class="builder-item-footer">
+          <span class="item-stat">♥ ${fmt(tw.likes||0)}</span>
+          <a class="item-link" href="${esc(tw.url)}" target="_blank">${esc(t('viewLink'))}</a>
+        </div>
+      </div>
+    </div>`;}).join('')}</div>`;
+}
+
+function renderRawPods(pods){
+  return(pods||[]).map(p=>`
+  <div class="pod-raw">
+    <div class="pod-raw-show">${esc(p.name)}</div>
+    <div class="pod-raw-title">${esc(p.title)}</div>
+    <div class="pod-raw-text">${esc((p.transcript||'').slice(0,280)+'…')}</div>
+    <a class="explore-btn" href="${esc(p.url)}" target="_blank">${esc(t('watchLink'))}</a>
+  </div>`).join('');
+}
+
+/* ─── MAIN RENDER ───────────────────────── */
+function renderPage(xd,pd,key,isFresh,ts){
+  lastXd=xd;lastPd=pd;lastKey=key;activeDay=key;
+  const digest=DIGEST_DATA[key];
+  const isToday=key===todayKey();
+  const totalBuilders=xd?.stats?.xBuilders||xd?.x?.length||digest?.builders?.length||'—';
+  const totalSignals=xd?.stats?.totalTweets||'—';
+  const podCount=digest?digest.podcast.length:(pd?.podcasts?.length||0);
+
+  const dot=document.getElementById('liveDot');
+  dot.style.background=isFresh?'#7AAE80':'#C8A84A';
+  document.getElementById('liveLabel').textContent=isFresh?'LIVE':t('cached');
+  if(ts) document.getElementById('lastSync').textContent=t('syncLabel')+new Date(ts).toLocaleString('zh-CN',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'});
+
+  const kws=digest?digest.keywords[lang]:extractKeywords(xd,pd);
+
+  let html=`
+  <div class="hero">
+    <div class="hero-label">${esc(t('heroLabel'))}</div>
+    <div class="hero-title">${esc(t('heroTitle1'))}<br><em>${esc(t('heroTitle2'))}</em></div>
+    <div class="hero-meta">
+      <span><strong>${fmtLong(key)}</strong></span>
+      <span class="meta-sep"></span>
+      <span><strong>${totalBuilders}</strong> ${esc(t('builders'))}</span>
+      <span class="meta-sep"></span>
+      <span><strong>${totalSignals}</strong> ${esc(t('signals'))}</span>
+      <span class="meta-sep"></span>
+      <span><strong>${podCount}</strong> ${esc(t('episodes'))}</span>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-rule"></div>
+    <div class="section-header">
+      <span class="section-title">${esc(t('kwTitle'))}</span>
+      <span class="section-sub">${esc(t('kwSub'))}</span>
+    </div>
+    <div class="kw-row">${kws.map(k=>`<span class="kw-tag">${esc(k)}</span>`).join('')}</div>
+  </div>
+
+  <div class="section">
+    <div class="section-rule"></div>
+    <div class="section-header"><span class="section-title">${esc(t('podTitle'))}</span></div>
+    ${digest?renderCuratedPod(digest.podcast):renderRawPods(pd?.podcasts)}
+  </div>
+
+  <div class="section">
+    <div class="section-rule"></div>
+    <div class="section-header">
+      <span class="section-title">${esc(t('builderTitle'))}</span>
+      <span class="section-sub">${esc(t('builderSub'))}</span>
+    </div>
+    ${digest?renderCuratedBuilders(digest.builders):renderRawBuilders(xd?.x)}
+  </div>`;
+
+  document.getElementById('content').innerHTML=html;
+  renderTabs();
+}
+
+/* ─── FETCH & REFRESH ───────────────────── */
+async function doRefresh(){
+  const btn=document.getElementById('refreshBtn');
+  btn.disabled=true;btn.textContent='↻ Syncing...';
+  try{
+    const[rx,rp]=await Promise.all([fetch(FEED_X),fetch(FEED_POD)]);
+    if(!rx.ok||!rp.ok)throw new Error(`HTTP ${rx.status}`);
+    const xd=await rx.json(),pd=await rp.json();
+    const key=todayKey();save(key,xd,pd);activeDay=key;
+    renderPage(xd,pd,key,true,Date.now());
+  }catch(e){
+    document.getElementById('liveDot').style.background='#B44040';
+    document.getElementById('liveLabel').textContent=t('offline');
+    const isFile=location.protocol==='file:';
+    const errHtml=`<div class="error-banner">⚠ 无法获取实时数据 (${esc(e.message)})${isFile?' — 请运行 <code>python3 -m http.server 8080</code> 后访问 <code>http://localhost:8080</code>':''}</div>`;
+    const cached=load(todayKey());
+    if(cached)renderPage(cached.xd,cached.pd,todayKey(),false,cached.ts);
+    else renderPage(FX,FP,'2026-03-21',false,Date.parse('2026-03-21T06:40:00Z'));
+    document.getElementById('content').innerHTML=errHtml+document.getElementById('content').innerHTML;
+  }finally{btn.disabled=false;btn.textContent='↻ Refresh';}
+}
+
+/* ─── FETCH GENERATED DIGEST JSON ───────── */
+async function fetchDigestJson(key){
+  try{
+    const r=await fetch(`data/${key}.json`,{cache:'no-cache'});
+    if(!r.ok)return null;
+    const d=await r.json();
+    // Merge into DIGEST_DATA so renderPage can use it
+    DIGEST_DATA[key]=d;
+    return d;
+  }catch(e){return null;}
+}
+
+/* ─── INIT ──────────────────────────────── */
+(async function init(){
+  if(!allDays().length)save('2026-03-21',FX,FP);
+  const today=todayKey();
+
+  // Try loading today's AI-generated digest JSON first
+  const digest=await fetchDigestJson(today);
+  if(digest){
+    // Digest loaded — seed raw storage with fallback stats if needed
+    if(!load(today))save(today,FX,FP);
+    activeDay=today;
+    renderPage(FX,FP,today,false,Date.now());
+  }else{
+    const cached=load(today);
+    if(cached){activeDay=today;renderPage(cached.xd,cached.pd,today,false,cached.ts);}
+    else{const days=allDays();if(days.length){const c=load(days[0]);activeDay=days[0];renderPage(c.xd,c.pd,days[0],false,c.ts);}}
+  }
+  doRefresh();
+})();
+</script>
+</body>
+</html>
